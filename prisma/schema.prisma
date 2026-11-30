@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// One form submission: who asked, their preferences, and how they reached us.
+model Submission {
+  id        String        @id @default(cuid())
+  name      String?
+  language  String?
+  attending Boolean?
+  ipHash    String?
+  createdAt DateTime      @default(now())
+  requests  SongRequest[]
+}
+
+/// A canonical song that people can request or upvote. `count` is the tally.
+model Song {
+  id         String        @id @default(cuid())
+  title      String
+  /// Lower-cased/whitespace-normalized title used to detect duplicates.
+  normTitle  String        @unique
+  artist     String?
+  youtubeUrl String?
+  count      Int           @default(0)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  requests SongRequest[]
+}
+
+/// Join row linking a submission to each song it requested.
+model SongRequest {
+  id           String   @id @default(cuid())
+  submissionId String
+  songId       String
+  createdAt    DateTime @default(now())
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  song       Song       @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@index([songId])
+  @@index([submissionId])
+}
