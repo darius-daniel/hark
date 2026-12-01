@@ -5,7 +5,7 @@ import { CalendarClock } from "lucide-react";
 
 // 2 December 2026, 23:59:59 — built from local date parts so it means that
 // wall-clock time on the viewer's device (no hard-coded timezone offset).
-const DEADLINE_MS = new Date(2026, 11, 2, 23, 59, 59).getTime();
+const DEADLINE_MS = new Date(2026, 11, 3, 11, 59, 59).getTime();
 const DEADLINE_LABEL = "2 December 2026, 23:59:59";
 
 type Parts = {
