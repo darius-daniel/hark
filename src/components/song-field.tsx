@@ -155,7 +155,7 @@ export function SongField({ index, required = false }: SongFieldProps) {
           name="songLink"
           type="url"
           inputMode="url"
-          placeholder="YouTube link (optional)"
+          placeholder="Link to the song (optional)"
           autoComplete="off"
         />
       </div>
